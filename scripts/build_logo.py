@@ -1,29 +1,29 @@
-#!/usr/bin/env python3
-"""Generate the connected LMF dot-matrix wordmark as resolution-independent SVG."""
+"""Generate the approved v6 LMF logo: equal spacing, four-dot F bars."""
 from pathlib import Path
-from math import hypot
-ROOT = Path(__file__).resolve().parents[1]
-# Distinct letterforms connected by the L foot and the M/F shoulder.
-segments = [
- ((2,2),(2,15)), ((2,15),(12,15)),
- ((12,15),(12,2)), ((12,2),(19,10)), ((19,10),(26,2)), ((26,2),(26,15)),
- ((26,2),(40,2)), ((26,8),(39,8)),
+from math import ceil,hypot,sqrt
+ROOT=Path(__file__).resolve().parents[1]/"assets/img"
+valley=16+sqrt(72**2-48**2)
+segments=[
+ ((16,16),(16,112)),((16,112),(88,112)),((88,112),(88,16)),
+ ((88,16),(136,valley)),((136,valley),(184,16)),((184,16),(184,112)),
+ ((184,16),(256,16)),((184,64),(256,64)),
 ]
-def distance(x,y,a,b):
- dx,dy=b[0]-a[0],b[1]-a[1]
- t=max(0,min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)))
- return hypot(x-a[0]-t*dx,y-a[1]-t*dy)
-def logo(light=False,icon=False):
- dots=[]
- for y in range(18):
-  for x in range(43):
-   if min(distance(x+.5,y+.5,a,b) for a,b in segments) <= .95:
-    colors = ['#74d8ee','#58c6eb','#a0e9f3'] if light else ['#087ba7','#2675ae','#0899bc']
-    fill=colors[(x*7+y*11)%3]
-    dots.append(f'<circle cx="{x*8+4}" cy="{y*8+4}" r="2.65" fill="{fill}"/>')
- group=''.join(dots)
- if icon:
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#03192a"/><g transform="translate(3 18) scale(.169)">'+group+'</g></svg>\n'
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 144" role="img" aria-labelledby="title"><title id="title">LMF — Lab for Multimodality and Forecasting</title>'+group+'</svg>\n'
-for name,light,icon in [('lmf-logo.svg',False,False),('lmf-logo-light.svg',True,False),('favicon.svg',True,True)]:
- (ROOT/'assets/img'/name).write_text(logo(light,icon))
+points=set()
+for a,b in segments:
+ n=round(hypot(b[0]-a[0],b[1]-a[1])/24)
+ for i in range(n+1):
+  points.add((round(a[0]+(b[0]-a[0])*i/n,6),round(a[1]+(b[1]-a[1])*i/n,6)))
+def svg(color,bg=None,icon=False):
+ view='0 0 272 132' if not icon else '0 -70 272 272'
+ rect=f'<rect x="0" y="0" width="272" height="132" rx="0" fill="{bg}"/>' if bg else ''
+ dots=''.join(f'<circle cx="{x}" cy="{y}" r="6.2"/>' for x,y in sorted(points))
+ return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" role="img" aria-label="LMF"><title>LMF — Lab for Multimodality and Forecasting</title>{rect}<g fill="{color}">{dots}</g></svg>\n'
+for name,color,bg,icon in [
+ ('lmf-logo.svg','#147db3',None,False),
+ ('lmf-logo-light.svg','#ffffff',None,False),
+ ('lmf-blue-on-white.svg','#147db3','#ffffff',False),
+ ('lmf-white-on-blue.svg','#ffffff','#147db3',False),
+ ('favicon.svg','#147db3',None,True),
+]:
+ (ROOT/name).write_text(svg(color,bg,icon))
+print(f'Created five SVG variants, {len(points)} dots per logo.')

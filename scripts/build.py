@@ -6,16 +6,19 @@ import re
 import shutil
 import argparse
 import hashlib
+import runpy
 from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
+runpy.run_path(str(ROOT / 'scripts/build_logo.py'))
 OUT = ROOT / 'dist'
 DATA = json.loads((ROOT / 'content/site.json').read_text())
 ESC = html.escape
 SCHOLAR = 'https://scholar.google.com/citations?user=WSDsPtMAAAAJ&hl=en'
 CSS_VERSION = hashlib.sha256((ROOT / 'assets/site.css').read_bytes()).hexdigest()[:10]
 JS_VERSION = hashlib.sha256((ROOT / 'assets/site.js').read_bytes()).hexdigest()[:10]
+LOGO_VERSION = hashlib.sha256((ROOT / 'assets/img/lmf-logo-light.svg').read_bytes()).hexdigest()[:10]
 
 ICONS = {
     'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
@@ -47,11 +50,11 @@ def page(filename, name, title, content, description=None, heading=''):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{ESC(title)} | Yunshan Ma · SMU</title><meta name="description" content="{ESC(desc, quote=True)}">
 <meta name="color-scheme" content="light dark"><meta property="og:type" content="website"><meta property="og:title" content="{ESC(title)} | Yunshan Ma"><meta property="og:description" content="{ESC(desc, quote=True)}">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v={CSS_VERSION}">
+<link rel="icon" href="assets/img/favicon.svg?v={LOGO_VERSION}" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v={CSS_VERSION}">
 <script>try{{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||'light'}}catch(e){{}}</script>
 <script defer src="assets/site.js?v={JS_VERSION}"></script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><img class="brand-logo" src="assets/img/lmf-logo-light.svg" alt="LMF" width="68" height="29"><strong>Yunshan</strong> Ma<span aria-hidden="true">.</span></a>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><img class="brand-logo" src="assets/img/lmf-logo-light.svg?v={LOGO_VERSION}" alt="LMF" width="68" height="33"><strong>Yunshan</strong> Ma<span aria-hidden="true">.</span></a>
 <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false">☰</button>
 <nav class="nav" id="navigation" aria-label="Main navigation">{nav_html}</nav>
 <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">{icon('sun')}</button></div></header>
@@ -186,10 +189,11 @@ for topic_name in ['Multimodality','Forecasting']:
     topics = topics.replace('<!--'+topic_name.lower()+'-papers-->', topic_publications([p for p in PAPERS if topic_name in p.get('technologies',[])], topic_name+' Publications'))
 page('research.html','Research','Research',topics+domain_sections()+research_talks(),heading=banner(research_intro))
 
-group_intro = '<div class="page-intro"><p class="eyebrow">Singapore Management University</p><h1 class="lab-name"><img class="lab-logo" src="assets/img/lmf-logo-light.svg" alt="LMF" width="220" height="92"><span>Lab for Multimodality<br>and Forecasting</span></h1><p>We connect multimodal understanding and modeling with forecasting at macro and micro scales, grounded in real-world problems.</p><p class="lab-director">Led by '+link('MA Yunshan','index.html')+' · School of Computing and Information Systems</p></div>'
+group_intro = '<div class="page-intro"><p class="eyebrow">Singapore Management University</p><h1 class="lab-name"><img class="lab-logo" src="assets/img/lmf-logo-light.svg?v={LOGO_VERSION}" alt="LMF" width="220" height="107"><span>Lab for Multimodality<br>and Forecasting</span></h1><p>We connect multimodal understanding and modeling with forecasting at macro and micro scales, grounded in real-world problems.</p><p class="lab-director">Led by '+link('MA Yunshan','index.html')+' · School of Computing and Information Systems</p></div>'
 group_pillars = '<section class="section"><h2>What we study</h2><div class="research-grid">'+''.join('<article class="research-item"><span class="number">'+t[1]+'</span><h3>'+t[2]+'</h3><p>'+t[3]+'</p>'+link('Explore this direction →','research.html#'+t[0],'text-link')+'</article>' for t in TOPICS)+'</div></section>'
 group_domains = '<section class="section"><h2>Where we apply it</h2><div class="domain-grid">'+''.join('<article><h3>'+link(name,'research.html#'+domain_slug(name))+'</h3><p>'+ESC(description)+'</p></article>' for name,description,_ in DOMAINS)+'</div></section>'
 group_members = '<section class="section"><div class="section-heading"><h2>Our Members</h2>'+link('Meet the members →','members.html')+'</div><p class="tagline">Meet the faculty, postdoc, PhD students, visiting PhD students, and alumni of LMF.</p></section>'
+group_intro = group_intro.replace('{LOGO_VERSION}', LOGO_VERSION)
 page('group.html','LMF','LMF · Lab for Multimodality and Forecasting',group_navigation('Overview')+group_members+group_pillars+group_domains+'<section class="section"><h2>Connect with LMF</h2><p class="tagline">For research inquiries, contact '+link('MA Yunshan','mailto:ysma@smu.edu.sg')+'.</p>'+link('ysma@smu.edu.sg','mailto:ysma@smu.edu.sg','text-link')+'</section>',heading=banner(group_intro))
 
 members_data = json.loads((ROOT/'content/members.json').read_text())

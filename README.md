@@ -86,3 +86,5 @@ On 4 November 2026, the 21 entries listed only as arXiv preprints were removed a
 ## LMF logo
 
 The original connected dot-matrix LMF mark is inspired by the LMS (Lab for Media Search) logo on Prof. Tat-Seng Chua’s website. SVG variants in assets/img provide light and dark background versions and a compact favicon. Run python3 scripts/build_logo.py to regenerate them. The lab name remains Lab for Multimodality and Forecasting.
+
+The approved sparse logo uses 28 larger dots, equal 24-unit spacing along all strokes, and two four-dot F bars. Dark surfaces use white dots; light/transparent surfaces use blue dots. The favicon has a transparent background. The build regenerates the SVGs from scripts/build_logo.py.
