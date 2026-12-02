@@ -240,3 +240,9 @@ main { min-height: 75vh; }
   .content { padding: 1rem 0; }
   .cv-section { break-inside: avoid; }
 }
+
+/* Connected dot-matrix LMF identity. */
+.brand{display:flex;align-items:center;gap:.6rem}
+.brand-logo{display:block;width:68px;height:auto}
+.lab-logo{display:block;width:220px;max-width:100%;height:auto;flex:none}
+@media(max-width:680px){.brand-logo{width:56px}.lab-logo{width:185px}}

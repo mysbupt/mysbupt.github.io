@@ -51,7 +51,7 @@ def page(filename, name, title, content, description=None, heading=''):
 <script>try{{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||'light'}}catch(e){{}}</script>
 <script defer src="assets/site.js?v={JS_VERSION}"></script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><strong>Yunshan</strong> Ma<span aria-hidden="true">.</span></a>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><img class="brand-logo" src="assets/img/lmf-logo-light.svg" alt="LMF" width="68" height="29"><strong>Yunshan</strong> Ma<span aria-hidden="true">.</span></a>
 <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false">☰</button>
 <nav class="nav" id="navigation" aria-label="Main navigation">{nav_html}</nav>
 <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">{icon('sun')}</button></div></header>
@@ -160,7 +160,7 @@ shutil.copytree(ROOT/'image',OUT/'image',dirs_exist_ok=True)
 shutil.copy2(ROOT/'assets/img/profile.png',OUT/'image/profile.png')
 shutil.copytree(ROOT/'licenses',OUT/'licenses',dirs_exist_ok=True)
 (OUT/'.nojekyll').touch()
-(OUT/'assets/img/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#579ece"/><path fill="#eeb11c" d="M0 0h32v32H0z"/><path fill="#de5c1d" d="M32 0h32v32H32z"/><path fill="#7962a9" d="M32 32h32v32H32z"/><text x="32" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#243342">M</text></svg>')
+
 
 home_hero = """<img class="portrait" src="assets/img/profile.png" alt="Portrait of Yunshan Ma" width="176" height="176" fetchpriority="high">
 <div class="hero-profile"><p class="eyebrow">LMF · Multimodality &amp; Forecasting</p>
@@ -186,7 +186,7 @@ for topic_name in ['Multimodality','Forecasting']:
     topics = topics.replace('<!--'+topic_name.lower()+'-papers-->', topic_publications([p for p in PAPERS if topic_name in p.get('technologies',[])], topic_name+' Publications'))
 page('research.html','Research','Research',topics+domain_sections()+research_talks(),heading=banner(research_intro))
 
-group_intro = '<div class="page-intro"><p class="eyebrow">Singapore Management University</p><h1 class="lab-name"><b class="lab-monogram"><i class="lab-initial">L</i><i class="lab-initial">M</i><i class="lab-initial">F</i></b><span>Lab for Multimodality<br>and Forecasting</span></h1><p>We connect multimodal understanding and modeling with forecasting at macro and micro scales, grounded in real-world problems.</p><p class="lab-director">Led by '+link('MA Yunshan','index.html')+' · School of Computing and Information Systems</p></div>'
+group_intro = '<div class="page-intro"><p class="eyebrow">Singapore Management University</p><h1 class="lab-name"><img class="lab-logo" src="assets/img/lmf-logo-light.svg" alt="LMF" width="220" height="92"><span>Lab for Multimodality<br>and Forecasting</span></h1><p>We connect multimodal understanding and modeling with forecasting at macro and micro scales, grounded in real-world problems.</p><p class="lab-director">Led by '+link('MA Yunshan','index.html')+' · School of Computing and Information Systems</p></div>'
 group_pillars = '<section class="section"><h2>What we study</h2><div class="research-grid">'+''.join('<article class="research-item"><span class="number">'+t[1]+'</span><h3>'+t[2]+'</h3><p>'+t[3]+'</p>'+link('Explore this direction →','research.html#'+t[0],'text-link')+'</article>' for t in TOPICS)+'</div></section>'
 group_domains = '<section class="section"><h2>Where we apply it</h2><div class="domain-grid">'+''.join('<article><h3>'+link(name,'research.html#'+domain_slug(name))+'</h3><p>'+ESC(description)+'</p></article>' for name,description,_ in DOMAINS)+'</div></section>'
 group_members = '<section class="section"><div class="section-heading"><h2>Our Members</h2>'+link('Meet the members →','members.html')+'</div><p class="tagline">Meet the faculty, postdoc, PhD students, visiting PhD students, and alumni of LMF.</p></section>'

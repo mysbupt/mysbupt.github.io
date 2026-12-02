@@ -82,3 +82,7 @@ On 3 November 2026, an arXiv author search for Yunshan Ma returned 67 records. O
 Author-list corrections include FashionReGen (SMU/publisher record) and Causal Disentangled Recommendation (arXiv/SMU record). The BundleLM authors are Shuo Xu, Teng Tu, Ai Li, Haokai Ma, Yunshan Ma, Lei Meng, and Xiangxu Meng, in the order provided by Yunshan Ma.
 
 On 4 November 2026, the 21 entries listed only as arXiv preprints were removed at Yunshan Ma’s request. The site retains 66 papers with publication venues; PDF links hosted on arXiv remain available for published papers.
+
+## LMF logo
+
+The original connected dot-matrix LMF mark is inspired by the LMS (Lab for Media Search) logo on Prof. Tat-Seng Chua’s website. SVG variants in assets/img provide light and dark background versions and a compact favicon. Run python3 scripts/build_logo.py to regenerate them. The lab name remains Lab for Multimodality and Forecasting.
