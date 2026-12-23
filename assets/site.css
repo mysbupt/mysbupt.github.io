@@ -246,3 +246,6 @@ main { min-height: 75vh; }
 .brand-logo{display:block;width:68px;height:auto}
 .lab-logo{display:block;width:220px;max-width:100%;height:auto;flex:none}
 @media(max-width:680px){.brand-logo{width:56px}.lab-logo{width:185px}}
+
+.member-section h3{font-size:1.12rem}
+.research-philosophy p{max-width:780px;line-height:1.9}

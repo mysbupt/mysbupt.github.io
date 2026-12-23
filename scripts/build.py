@@ -192,18 +192,24 @@ page('research.html','Research','Research',topics+domain_sections()+research_tal
 group_intro = '<div class="page-intro"><p class="eyebrow">Singapore Management University</p><h1 class="lab-name"><img class="lab-logo" src="assets/img/lmf-logo-light.svg?v={LOGO_VERSION}" alt="LMF" width="220" height="107"><span>Lab for Multimodality<br>and Forecasting</span></h1><p>We connect multimodal understanding and modeling with forecasting at macro and micro scales, grounded in real-world problems.</p><p class="lab-director">Led by '+link('MA Yunshan','index.html')+' · School of Computing and Information Systems</p></div>'
 group_pillars = '<section class="section"><h2>What we study</h2><div class="research-grid">'+''.join('<article class="research-item"><span class="number">'+t[1]+'</span><h3>'+t[2]+'</h3><p>'+t[3]+'</p>'+link('Explore this direction →','research.html#'+t[0],'text-link')+'</article>' for t in TOPICS)+'</div></section>'
 group_domains = '<section class="section"><h2>Where we apply it</h2><div class="domain-grid">'+''.join('<article><h3>'+link(name,'research.html#'+domain_slug(name))+'</h3><p>'+ESC(description)+'</p></article>' for name,description,_ in DOMAINS)+'</div></section>'
-group_members = '<section class="section"><div class="section-heading"><h2>Our Members</h2>'+link('Meet the members →','members.html')+'</div><p class="tagline">Meet the faculty, postdoc, PhD students, visiting PhD students, and alumni of LMF.</p></section>'
-group_intro = group_intro.replace('{LOGO_VERSION}', LOGO_VERSION)
-page('group.html','LMF','LMF · Lab for Multimodality and Forecasting',group_navigation('Overview')+group_members+group_pillars+group_domains+'<section class="section"><h2>Connect with LMF</h2><p class="tagline">For research inquiries, contact '+link('MA Yunshan','mailto:ysma@smu.edu.sg')+'.</p>'+link('ysma@smu.edu.sg','mailto:ysma@smu.edu.sg','text-link')+'</section>',heading=banner(group_intro))
-
 members_data = json.loads((ROOT/'content/members.json').read_text())
+
+def member_roster(heading_level=2):
+    result = ''
+    for category in members_data:
+        result += f'<section class="member-section"><h{heading_level}>'+ESC(category['role'])+f'</h{heading_level}><ul class="member-list">'
+        for name in category['names']:
+            result += '<li>'+(link(name,'index.html') if name == 'MA Yunshan' else ESC(name))+'</li>'
+        result += '</ul></section>'
+    return result
+
+group_philosophy = '<section class="section research-philosophy" id="research-philosophy"><h2>Our Research Philosophy</h2><p><strong>Our research is problem-driven rather than technology-driven.</strong> We pursue fundamental, meaningful, and enduring problems, while continuously embracing emerging technologies to expand the boundaries of what can be understood, predicted, and achieved. Our responsibility as researchers is not merely to adopt new technologies, but to understand how they reshape our research landscape, identify previously inaccessible problems, and advance the frontiers of knowledge.</p></section>'
+group_members = '<section class="section" id="our-members"><h2>Our Members</h2>'+member_roster(3)+'</section>'
+group_intro = group_intro.replace('{LOGO_VERSION}', LOGO_VERSION)
+page('group.html','LMF','LMF · Lab for Multimodality and Forecasting',group_navigation('Overview')+group_pillars+group_domains+group_philosophy+group_members+'<section class="section"><h2>Connect with LMF</h2><p class="tagline">For research inquiries, contact '+link('MA Yunshan','mailto:ysma@smu.edu.sg')+'.</p>'+link('ysma@smu.edu.sg','mailto:ysma@smu.edu.sg','text-link')+'</section>',heading=banner(group_intro))
+
 members_intro = '<div class="page-intro"><p class="eyebrow">Lab for Multimodality and Forecasting</p><h1>Our Members</h1><p>The people of LMF.</p></div>'
-members_content = group_navigation('Members')
-for category in members_data:
-    members_content += '<section class="member-section"><h2>'+ESC(category['role'])+'</h2><ul class="member-list">'
-    for name in category['names']:
-        members_content += '<li>'+(link(name,'index.html') if name == 'MA Yunshan' else ESC(name))+'</li>'
-    members_content += '</ul></section>'
+members_content = group_navigation('Members')+member_roster()
 page('members.html','LMF','LMF Members',members_content,heading=banner(members_intro))
 
 years = sorted({p['year'] for p in PAPERS},reverse=True)
