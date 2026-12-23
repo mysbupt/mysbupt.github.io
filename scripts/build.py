@@ -154,9 +154,6 @@ def research_talks():
         result += '</section>'
     return result + '</section>'
 
-def group_navigation(active):
-    return '<nav class="group-navigation" aria-label="LMF navigation">'+''.join(f'<a href="{url}"'+(' aria-current="page"' if label == active else '')+f'>{label}</a>' for url,label in [('group.html','Overview'),('members.html','Members')])+'</nav>'
-
 OUT.mkdir(exist_ok=True)
 shutil.copytree(ROOT/'assets',OUT/'assets',dirs_exist_ok=True)
 shutil.copytree(ROOT/'image',OUT/'image',dirs_exist_ok=True)
@@ -206,10 +203,10 @@ def member_roster(heading_level=2):
 group_philosophy = '<section class="section research-philosophy" id="research-philosophy"><h2>Our Research Philosophy</h2><p><strong>Our research is problem-driven rather than technology-driven.</strong> We pursue fundamental, meaningful, and enduring problems, while continuously embracing emerging technologies to expand the boundaries of what can be understood, predicted, and achieved. Our responsibility as researchers is not merely to adopt new technologies, but to understand how they reshape our research landscape, identify previously inaccessible problems, and advance the frontiers of knowledge.</p></section>'
 group_members = '<section class="section" id="our-members"><h2>Our Members</h2>'+member_roster(3)+'</section>'
 group_intro = group_intro.replace('{LOGO_VERSION}', LOGO_VERSION)
-page('group.html','LMF','LMF · Lab for Multimodality and Forecasting',group_navigation('Overview')+group_pillars+group_domains+group_philosophy+group_members+'<section class="section"><h2>Connect with LMF</h2><p class="tagline">For research inquiries, contact '+link('MA Yunshan','mailto:ysma@smu.edu.sg')+'.</p>'+link('ysma@smu.edu.sg','mailto:ysma@smu.edu.sg','text-link')+'</section>',heading=banner(group_intro))
+page('group.html','LMF','LMF · Lab for Multimodality and Forecasting',group_pillars+group_domains+group_philosophy+group_members+'<section class="section"><h2>Connect with LMF</h2><p class="tagline">For research inquiries, contact '+link('MA Yunshan','mailto:ysma@smu.edu.sg')+'.</p>'+link('ysma@smu.edu.sg','mailto:ysma@smu.edu.sg','text-link')+'</section>',heading=banner(group_intro))
 
 members_intro = '<div class="page-intro"><p class="eyebrow">Lab for Multimodality and Forecasting</p><h1>Our Members</h1><p>The people of LMF.</p></div>'
-members_content = group_navigation('Members')+member_roster()
+members_content = member_roster()
 page('members.html','LMF','LMF Members',members_content,heading=banner(members_intro))
 
 years = sorted({p['year'] for p in PAPERS},reverse=True)
